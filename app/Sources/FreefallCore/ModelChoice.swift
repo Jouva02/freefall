@@ -41,6 +41,11 @@ public enum ModelChoice {
         guard needsRealModel(provider: name, keySaved: keySaved) else { return nil }
         let p = BrainLaunch.provider(named: name)
         let why = p.scripted ? demoNotice : "\(p.name) needs a key before it can work."
+        // Fork: Anthropic picked with no key -> offer the Claude plan (Claude Code CLI, no key).
+        if p.vendor == "anthropic" {
+            return Offer(provider: "Claude plan", title: "Use my Claude plan",
+                         note: why + " Freefall can use your Claude plan through the Claude Code CLI instead, with no API key.")
+        }
         if chatgpt.usable {
             return Offer(provider: ChatGPTPlan.providerName, title: "Use my ChatGPT plan",
                          note: why + " You are signed in to ChatGPT in the Codex CLI, so Freefall can use that plan with no API key.")
