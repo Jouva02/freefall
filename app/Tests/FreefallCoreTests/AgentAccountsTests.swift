@@ -148,9 +148,9 @@ import Testing
         #expect(AgentCLI.antigravity.classify(exitCode: 2, output: "") == .signedOut)
     }
 
-    @Test func claudeLeadsToAnAPIKeyNotItsPlan() {
-        // Anthropic does not let other apps route requests through a Claude plan.
-        #expect(AgentCLI.claude.route == .manual("Anthropic"))
+    @Test func claudeLeadsToItsPlan() {
+        // Fork: a signed-in Claude Code is used through the claude-plan: provider.
+        #expect(AgentCLI.claude.route == .provider("Claude plan"))
         #expect(AgentCLI.codex.route == .provider(ChatGPTPlan.providerName))
         #expect(AgentCLI.antigravity.route == .manual("Gemini"))
         for cli in AgentCLI.allCases {
