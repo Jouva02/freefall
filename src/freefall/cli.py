@@ -129,6 +129,8 @@ def _key_vendor(spec: str) -> str | None:
         "whisper-local",
         "chatgpt",
         "codex",
+        "claude-plan",
+        "claude-code",
         "parakeet",
         "canary",
         "whisper",
